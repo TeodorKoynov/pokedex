@@ -16,7 +16,7 @@ export type CLICommand = {
     callback: (state: State) => Promise<void>;
 };
 
-export function initState(): State {
+export function initState(cacheInterval: number): State {
     const rl = createInterface({
         input: process.stdin,
         output: process.stdout,
@@ -26,7 +26,7 @@ export function initState(): State {
     return {
         readline: rl,
         commands: getCommands(),
-        api: new PokeAPI(),
+        api: new PokeAPI(cacheInterval),
         nextLocationsURL: "",
         prevLocationsURL: ""
     }
