@@ -3,7 +3,7 @@ import type {State} from "./state.js";
 export function startREPL(state: State) {
     state.readline.prompt()
 
-    state.readline.on("line", (line: string) => {
+    state.readline.on("line", async (line: string) => {
         const input = cleanInput(line)
         if (!input.length) {
             state.readline.prompt()
@@ -22,9 +22,9 @@ export function startREPL(state: State) {
         }
 
         try {
-            cmd.callback(state)
+            await cmd.callback(state)
         } catch (e) {
-            console.log(e);
+            console.log((e as Error).message);
         }
 
         state.readline.prompt()
