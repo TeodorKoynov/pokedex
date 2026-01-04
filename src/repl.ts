@@ -11,6 +11,7 @@ export function startREPL(state: State) {
         }
 
         const commandName = input[0]
+        const args = input.slice(1);
 
         const cmd = state.commands[commandName]
         if (!cmd) {
@@ -22,7 +23,7 @@ export function startREPL(state: State) {
         }
 
         try {
-            await cmd.callback(state)
+            await cmd.callback(state, ...args)
         } catch (e) {
             console.log((e as Error).message);
         }
